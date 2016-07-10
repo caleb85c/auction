@@ -11,6 +11,7 @@
 	<link href="style/style-front.css" media="screen" rel="stylesheet" type="text/css">
 	<link href="style/style-item.css" media="screen" rel="stylesheet" type="text/css">
 	<link href="style/style-form-list.css" media="screen" rel="stylesheet" type="text/css">
+	<link href="style/style-category.css" media="screen" rel="stylesheet" type="text/css">
 	<script src="js/jquery-2.2.4.min.js"></script>
 	<script src="js/jquery-mousewheel.js"></script>
 	<script src="js/main.js"></script>
@@ -24,7 +25,7 @@
   <script src="js/table-init.js"></script>
 </head>
 
-<body class="front" name="front">
+<body class="page-category" name="category-paintings" category="modern">
 
 <div class="site-header">
 	<div class="header-left">
@@ -61,7 +62,7 @@
 						<div class="menu-item action-load-page" page-name="category-paintings" id="modern">
 							<div class="item-label">Modern</div>
 						</div>
-						<div class="menu-item action-load-page" page-name="category-paintings" id="landscape">
+						<div class="menu-item action-load-page" page-name="category-landscape" id="landscape">
 							<div class="item-label">Landscape</div>
 						</div>
 						<!--div class="menu-item">
@@ -83,24 +84,16 @@
 
 <div class="site-main">
 	<div class="main-content">
-		<div class="front-header">
-			<div class="item-view-container">
-				<div class="item-view-title">Auction chain</div>
-				<!--div class="item-view-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam nec orci mollis, finibus ipsum volutpat, vehicula velit. Quisque venenatis erat vitae interdum venenatis. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</div-->
-				<div class="item-view-nav">
-					<div class="nav-arrow left"></div>
-					<div class="nav-arrow right"></div>
-				</div>
-				<div class="item-view horizontal"></div>
-			</div>
+		<div class="category-content">
+			<!--div class="item-view-title">Category: Paintings</div-->
+			<div class="item-view vertical"></div>
 		</div>
 	</div>
 </div>
 
 
 <div class="site-footer">
-	<div class="footer-left">© 2016 IT People Corporation. All rights reserved.</div>
-	<div class="footer-right">Legal&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;Privacy Policy&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;DMCA</div>
+	<div class="footer-right">Blockchain app designed and developed by IT People</div>
 </div>
 
 </body>
