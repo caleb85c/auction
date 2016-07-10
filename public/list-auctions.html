@@ -22,7 +22,7 @@
 	<script src="js/table-init.js"></script>
 </head>
 
-<body class="list-page" name="list-bidding">
+<body class="list-page" name="list-auctions">
 
 <div class="site-header">
 	<div class="header-left">
@@ -40,6 +40,9 @@
 						<div class="menu-item action-load-form" form-name="item-register">
 							<div class="item-label">Register Item</div>
 						</div>
+						<!--div class="menu-item action-load-form" form-name="item-auction">
+							<div class="item-label">Auction Item</div>
+						</div-->
 						<div class="menu-item action-load-form" form-name="list-bidding">
 							<div class="item-label">Bid on Item</div>
 						</div>
@@ -53,12 +56,12 @@
 				<div class="item-label primary-event" menu-name="categories">Categories</div>
 				<div class="item-content">
 					<div class="sub-menu">
-						<div class="menu-item action-load-page" page-name="category-paintings">
+						<div class="menu-item action-load-page" page-name="category-paintings" id="modern">
 							<div class="item-label">Modern</div>
 						</div>
-						   <div class="menu-item action-load-page" page-name="category-paintings" id="landscape">
-								<div class="item-label">Landscape</div>
-							</div>
+						<div class="menu-item action-load-page" page-name="category-paintings" id="landscape">
+							<div class="item-label">Landscape</div>
+						</div>
 						<!--div class="menu-item">
 							<div class="item-label">Category Two</div>
 						</div>
@@ -83,17 +86,16 @@
 	<div class="main-content">
 		<div class="table-container">
 			<div class="table-header">
-				<div class="table-title">Bid On Item</div>
+				<div class="table-title">Auctions</div>
 				<div class="table-actions"></div>
 			</div>
 			<div class="table-content">
 				<table class="table-body">
 					<tr class="table-row header">
-						<td class="table-cell">Auction #</td>
-						<td class="table-cell">Art Item #</td>
-						<td class="table-cell">Auction House#</td>
-						<td class="table-cell">Reserved Price</td>
-						<td class="table-cell">Time Left</td>
+						<td class="table-cell">Auction Details</td>
+						<td class="table-cell">Item Details</td>
+						<td class="table-cell">User Details</td>
+						<!--td class="table-cell">Description</td-->
 					</tr>
 				</table>
 			</div>
@@ -105,8 +107,7 @@
 
 
 <div class="site-footer">
-	<div class="footer-left">© 2016 IT People Corporation. All rights reserved.</div>
-	<div class="footer-right">Legal&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;Privacy Policy&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;DMCA</div>
+	<div class="footer-right">Blockchain app designed and developed by IT People</div>
 </div>
 
 </body>

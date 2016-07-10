@@ -1,3 +1,3 @@
 $(document).ready(function(){
-	tableApp.init();
+	//tableApp.init();
 });

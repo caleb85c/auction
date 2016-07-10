@@ -391,8 +391,8 @@ function tableApplication(){
 		var butNowPrice = Math.round((parseInt(res[3]) * 1.4)).toString();
 		thisObj.populateButtonData('buy-now', '$ '+butNowPrice);
 		//ADJUST THE INTERVAL TO UPDATE THE CURRENT BIDS BELOW
-		//CURRENTLY SET TO 30 SECONDS
-		var bidInterval = 10000; // TODO: Change the polling time
+		//CURRENTLY SET TO 5 SECONDS
+		var bidInterval = 5000; // TODO: Change the polling time
 		var updateBids = setInterval(function(){
 
 			if (thisObj.auctionID ){
@@ -431,7 +431,7 @@ function tableApplication(){
 RestCall = function (payload, method, functionName, auctionID){
 	console.log(JSON.stringify(payload));
 	$.ajax({
-	    url : "http://localhost:5000/chaincode",
+	    url : mainApp.URL,//"http://localhost:5000/chaincode",
 	    type: "POST",
 	    data : JSON.stringify(payload),
 	    success: function(data, textStatus, jqXHR)

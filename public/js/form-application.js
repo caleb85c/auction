@@ -1,8 +1,6 @@
 
 var path = "https://github.com/ITPeople-Blockchain/auction/art/artchaincode";
-//var path = "https://github.com/ratnakar-asara/auction/art/artchaincode";
 var JsonRPC_Version = "2.0";
-//Save chaincode Hash, TODO: should check for a better and alternate solution
 var InvokeMethod = "invoke";
 
 var recordTypeByFormID = {};
@@ -33,9 +31,6 @@ function formApplication(){
 		//console.log('INIT FORM APPLICATION');
 		thisObj.setPrimaryEvents();
 		thisObj.formLoaded();
-		if (!localStorage.getItem("chaincodeHash") || localStorage.getItem("chaincodeHash") === '') {
-			deployChaincode();
-		}
 	}
 
 	thisObj.setPrimaryEvents = function(){
@@ -48,7 +43,6 @@ function formApplication(){
 	}
 
 	//FORMS
-
 	thisObj.loadForm = function(actionForm,args){
 		var formName = actionForm.attr('form-name');
 		var formArgs = '';
@@ -324,7 +318,7 @@ function formApplication(){
 	thisObj.populateFormImage = function(imgURL){
 		//work around to get the image
 		//imgURL = '../art/artchaincode/'+imgURL;
-		imgURL = './imgs/'+imgURL;
+		imgURL = '../imgs/'+imgURL;
 		$('.form-image .item-image').css('background-image','url('+imgURL+')')
 	}
 
@@ -334,15 +328,7 @@ function formApplication(){
 		$('.form-indicators').append(masterHTML);
 	}
 
-	//Ratnakar
-	/*thisObj.populateFormSpec = function(labelVal,contentVal){
-		var masterHTML = '<div class="spec-item"><div class="spec-label">'+labelVal+'</div><div class="spec-content"> $'+contentVal+'</div></div>'
-		//$('.form-specs').empty().append(masterHTML);
-		$('.form-specs').append(masterHTML);
-	}*/
-
 	//API
-
 	thisObj.urlParam = function(name){
 		var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
 		/*if (!results || results.length == 0) {
@@ -383,9 +369,7 @@ function formApplication(){
 			//Cannot proceedfurther
 			return;
 		}
-		/*var args = [];
-		args.push(itemID);
-		args.push("Shadows by Asppen");*/
+
 		//MAKE API CALL USING "itemID" variable here.
 		//RETURN API DATA TO "populateItemDetail" function below.
 		thisObj.populateFormField("art_id", itemID);
@@ -471,7 +455,7 @@ function formApplication(){
 		thisObj.populateFormField('art_size', obj['ItemSize']);
 		thisObj.populateFormField('art_price', obj['ItemBasePrice']);
 		thisObj.populateFormField('art_owner', obj['CurrentOwnerID']);
-		var imgurl = './imgs/'+obj['ItemPicFN'];
+		var imgurl = '../imgs/'+obj['ItemPicFN'];
 		//alert(imgurl);
 		$('#art_image').css('background-image', 'url(' + imgurl+ ')');
 
@@ -647,9 +631,10 @@ function constructPayload(methodName, functionName, args){
 	  	"args": args,
 	}
 	//Get this from Nodejs
-	//payload.params.secureContext = mainApp.userID;//"dashboarduser_type0_f4df8e532c";
+	payload.params.secureContext = mainApp.userID;//"dashboarduser_type0_f4df8e532c";
 	// get the payload ID based on method name
 	payload.id = getPayloadID(methodName);
+	console.log(payload);
 	return payload;
 }
 
